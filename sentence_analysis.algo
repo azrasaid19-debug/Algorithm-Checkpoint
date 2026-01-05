@@ -1,0 +1,45 @@
+ALGORITHM sentence_analysis
+
+// Goal: read a sentence character by character until '.'
+// Count:
+// 1) number of characters
+// 2) number of words
+// 3) number of vowels
+
+VAR
+    charCount : INTEGER;
+    wordCount : INTEGER;
+    vowelCount : INTEGER;
+    c : CHARACTER;
+
+BEGIN
+    charCount := 0;
+    wordCount := 0;
+    vowelCount := 0;
+
+    Read(c);  // read first character
+
+    WHILE (c <> '.') DO
+
+        charCount := charCount + 1;
+
+        IF (c = ' ') THEN
+            wordCount := wordCount + 1;
+        END_IF
+
+        IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u'
+            OR c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U') THEN
+            vowelCount := vowelCount + 1;
+        END_IF
+
+        Read(c);  // read next character
+    END_WHILE
+
+    // last word has no space after it
+    wordCount := wordCount + 1;
+
+    Write(charCount);
+    Write(wordCount);
+    Write(vowelCount);
+
+END
